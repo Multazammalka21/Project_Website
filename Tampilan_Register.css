@@ -1,0 +1,208 @@
+:root {
+    --primary-bg: #4b0082; /* Warna dasar ungu tua */
+    --card-bg: #ffffff;
+    --accent-color: #e31b75; /* Pink terang */
+    --text-color: #333;
+    --placeholder-color: #aaa;
+    --font-family: 'Poppins', sans-serif;
+}
+
+/* RESET dan Dasar */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--primary-bg); /* Warna latar belakang default */
+    color: var(--text-color);
+}
+
+/* --- REGISTER CONTAINER & LATAR BELAKANG --- */
+.register-container {
+    min-height: 100vh; 
+    width: 100vw;
+    padding: 40px 20px; 
+    display: flex;
+    justify-content: center;
+    align-items: center; /* Menengahkan vertikal */
+    background-image: url('C:/Users/USER/Pictures/Elemen_Web/Background.svg');
+    background-size: cover;
+    background-position: center;
+}
+
+/* --- REGISTER CARD (Wadah Formulir Putih) --- */
+.register-card {
+    background-color: var(--card-bg);
+    max-width: 550px; 
+    width: 90%;
+    height: auto; 
+    padding: 30px 70px; 
+    
+    border-radius: 40px; 
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    position: relative;
+    z-index: 10;
+}
+
+/* Ikon Kembali */
+.back-link {
+    position: absolute;
+    top: 40px;
+    left: 40px;
+}
+/* Warna Ikon Kembali */
+.back-link svg path {
+    stroke: var(--accent-color);
+}
+
+/* Logo */
+.logo-area {
+    text-align: center;
+    margin-bottom: 20px;
+}
+.logo {
+    max-height: 40px; /* Sesuaikan ukuran logo */
+}
+
+/* Judul dan Subjudul */
+.header-text {
+    text-align: center;
+    margin-bottom: 30px;
+}
+.header-text h1 {
+    font-size: 1.8em;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+.header-text p {
+    color: #888;
+    font-size: 0.9em;
+}
+
+/* --- FORM INPUTS --- */
+.register-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group {
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 15px 20px;
+    /* Sudut membulat pada input */
+    border-radius: 10px; 
+    border: 1px solid #ddd;
+    font-size: 1em;
+    font-family: var(--font-family);
+    outline: none;
+}
+
+/* Gaya Placeholder */
+.input-group input::placeholder {
+    color: var(--placeholder-color);
+}
+
+/* --- PERSYARATAN PASSWORD --- */
+.password-requirements {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 20px;
+}
+.password-requirements li {
+    font-size: 0.75em;
+    color: #e31b75; /* Warna teks persyaratan (pink) */
+    line-height: 1.5;
+    /* Tambahkan ikon check/silang (tidak bisa dilakukan di CSS murni tanpa pseudo-element) */
+    padding-left: 15px; 
+    position: relative;
+}
+
+/* --- TOMBOL REGISTER --- */
+.btn-register {
+    background-color: var(--accent-color);
+    color: var(--text); /* Teks tombol putih */
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-top: 10px;
+}
+
+.btn-register:hover {
+    background-color: #d11666; /* Sedikit lebih gelap saat hover */
+}
+
+/* Responsif untuk Layar Kecil */
+@media (max-width: 650px) {
+    .register-card {
+        width: 95%;
+        padding: 40px 30px; /* Kurangi padding */
+        border-radius: 20px; 
+    }
+    .back-link {
+        top: 20px;
+        left: 20px;
+    }
+    .header-text h1 {
+        font-size: 1.5em;
+    }
+}
+
+/* ... (Gaya CSS sebelumnya) ... */
+
+/* --- Gaya Indikator Validasi Password --- */
+
+/* Gaya default (sudah ada di desain, pink) */
+.password-requirements li {
+    font-size: 0.75em;
+    color: var(--accent-color); /* Pink sebagai default (invalid) */
+    line-height: 1.5;
+    padding-left: 20px;
+    position: relative;
+}
+
+/* Simbol default (misalnya, lingkaran kecil) */
+.password-requirements li::before {
+    content: '•'; 
+    position: absolute;
+    left: 0;
+    font-weight: 800;
+}
+
+/* Gaya untuk kriteria yang SUDAH valid (Hijau) */
+.password-requirements li.valid {
+    color: #4CAF50; /* Hijau */
+}
+
+/* Ganti simbol menjadi centang saat valid */
+.password-requirements li.valid::before {
+    content: '✓'; 
+    color: #4CAF50;
+    font-weight: 800;
+}
+
+/* Gaya untuk tombol saat dinonaktifkan */
+.btn-register:disabled {
+    background-color: #f59fba; /* Pink pudar */
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* Gaya untuk indikator error di input (opsional, jika Anda ingin menampilkan border merah) */
+.input-group input:invalid:not(:placeholder-shown) {
+    border-color: red;
+}
